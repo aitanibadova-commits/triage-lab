@@ -1,0 +1,22 @@
+# docker compose up --build   ->   http://127.0.0.1:8000
+services:
+  triage:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"      # local only; put a TLS proxy in front for anything else
+    environment:
+      TRIAGE_WORKERS: "2"
+      TRIAGE_MAX_UPLOAD: "33554432"
+      # TRIAGE_TOKEN: "change-me"  # require a token for uploads
+    volumes:
+      - reports:/data
+    read_only: true
+    tmpfs:
+      - /tmp:size=512m,mode=1777
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 3g
+    pids_limit: 128
+    restart: unless-stopped
+volumes:
+  reports:
