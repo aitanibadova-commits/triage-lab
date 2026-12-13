@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 # Stage 1: build the three analysis tools as static binaries from tagged releases.
-FROM ubuntu:24.04 AS tools
+FROM ubuntu:26.04 AS tools
 ARG X64DIS_REF=v1.1.0
 ARG X64EMU_REF=v1.1.0
 ARG FILESCOPE_REF=v1.0.0
