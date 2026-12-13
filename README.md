@@ -85,6 +85,8 @@ curl -s -F file=@payload.bin -F shellcode=windows http://127.0.0.1:8000/api/anal
 
 ## Command line
 
+<img src="docs/demo.gif" width="820" alt="triage on XOR-packed shellcode: YARA match, emulation, decoded layer">
+
 ```sh
 pip install .                    # the CLI has no dependencies; ".[web]" adds the service
 triage sample.exe
