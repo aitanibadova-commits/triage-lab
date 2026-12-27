@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 # Stage 1: build the three analysis tools as static binaries from tagged releases.
-FROM ubuntu:24.04 AS tools
+FROM ubuntu:26.04 AS tools
 ARG X64DIS_REF=v1.1.0
 ARG X64EMU_REF=v1.1.0
 ARG FILESCOPE_REF=v1.0.0
@@ -21,7 +21,7 @@ RUN set -e; for p in x64dis x64emu filescope; do \
     done
 
 # Stage 2: the service. No compilers, no shell tools beyond the base image, non-root user.
-FROM python:3.13-slim
+FROM python:3.15-slim
 COPY --from=tools /usr/local/bin/x64dis /usr/local/bin/x64emu /usr/local/bin/filescope /usr/local/bin/
 COPY --from=tools /src/detection-rules/yara /usr/share/triage/yara
 WORKDIR /app
